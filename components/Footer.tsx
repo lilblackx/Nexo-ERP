@@ -1,4 +1,5 @@
 import {
+  ArrowUp,
   Banknote,
   CalendarDays,
   CircleHelp,
@@ -6,12 +7,15 @@ import {
   Mail,
   MessageCircle,
   Network,
+  Send,
   ShieldCheck,
   WifiOff,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import Logo from "@/components/Logo";
-import { CONTACTS, CONTACT_EMAIL, NAV_LINKS, whatsappLink } from "@/lib/config";
+import { Button } from "@/components/ui/button";
+import { CONTACTS, CONTACT_EMAIL, NAV_LINKS, WA_DEMO, whatsappLink } from "@/lib/config";
 
 const NAV_ICONS: Record<string, LucideIcon> = {
   "#sin-internet": WifiOff,
@@ -20,9 +24,11 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "#modulos": LayoutGrid,
   "#red": Network,
   "#preguntas": CircleHelp,
+  "#contacto": Send,
 };
 
 const linkCls = "inline-flex items-center gap-2 text-fg-medium transition-colors hover:text-primary";
+const barLinkCls = "inline-flex items-center transition-colors hover:text-primary";
 const iconCls = "h-4 w-4 shrink-0 text-fg-muted";
 
 export default function Footer() {
@@ -35,12 +41,17 @@ export default function Footer() {
             Sistema de gestión de escritorio para distribuidoras y mayoristas en Venezuela. Para Windows, con SQL
             Server en tu red local.
           </p>
+          <Button asChild className="mt-6">
+            <a href={WA_DEMO} target="_blank" rel="noopener noreferrer">
+              Pedir una demostración
+            </a>
+          </Button>
         </div>
 
         <nav aria-label="Secciones" className="col-span-12 sm:col-span-6 md:col-span-3 md:col-start-7">
           <p className="folio">Secciones</p>
           <ul className="mt-3 space-y-2 text-sm">
-            {NAV_LINKS.map((l) => {
+            {[...NAV_LINKS, { href: "#contacto", label: "Contacto" }].map((l) => {
               const Icon = NAV_ICONS[l.href];
               return (
                 <li key={l.href}>
@@ -76,20 +87,26 @@ export default function Footer() {
                 {CONTACT_EMAIL}
               </a>
             </li>
-            <li>
-              <a href="/privacidad" className={linkCls}>
-                <ShieldCheck aria-hidden className={iconCls} />
-                Aviso de privacidad
-              </a>
-            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-line">
         <div className="container flex flex-col justify-between gap-1 py-5 text-xs text-fg-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} Nexo ERP.</p>
-          <p>Las pantallas, nombres, tasas y cifras de este sitio son ejemplos con datos ficticios.</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>© {new Date().getFullYear()} Nexo ERP.</span>
+            <Link href="/privacidad" className={`${barLinkCls} gap-1.5`}>
+              <ShieldCheck aria-hidden className="h-3.5 w-3.5 shrink-0" />
+              Aviso de privacidad
+            </Link>
+            <a href="#inicio" className={`${barLinkCls} gap-1.5`}>
+              <ArrowUp aria-hidden className="h-3.5 w-3.5 shrink-0" />
+              Volver arriba
+            </a>
+          </p>
+          <p className="max-w-md text-fg-medium sm:text-right">
+            Las pantallas, nombres, tasas y cifras de este sitio son ejemplos con datos ficticios.
+          </p>
         </div>
       </div>
     </footer>
