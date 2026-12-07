@@ -3,6 +3,7 @@ import {
   Banknote,
   CalendarDays,
   CircleHelp,
+  FileText,
   LayoutGrid,
   Mail,
   MessageCircle,
@@ -99,13 +100,21 @@ export default function Footer() {
               <ShieldCheck aria-hidden className="h-3.5 w-3.5 shrink-0" />
               Aviso de privacidad
             </Link>
+            <Link href="/terminos" className={`${barLinkCls} gap-1.5`}>
+              <FileText aria-hidden className="h-3.5 w-3.5 shrink-0" />
+              Términos de uso
+            </Link>
             <a href="#inicio" className={`${barLinkCls} gap-1.5`}>
               <ArrowUp aria-hidden className="h-3.5 w-3.5 shrink-0" />
               Volver arriba
             </a>
           </p>
           <p className="max-w-md text-fg-medium sm:text-right">
-            Las pantallas, nombres, tasas y cifras de este sitio son ejemplos con datos ficticios.
+            Las pantallas, nombres, tasas y cifras de este sitio son{" "}
+            <Link href="/terminos#datos-de-ejemplo" className="underline underline-offset-4 hover:text-primary">
+              ejemplos con datos ficticios
+            </Link>
+            .
           </p>
         </div>
       </div>

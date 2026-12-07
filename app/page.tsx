@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="contenido">
+      <main id="contenido" tabIndex={-1} className="focus-visible:ring-0">
         <Hero />
         <CutInternet />
         <DayStory />
