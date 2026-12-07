@@ -18,7 +18,7 @@ const TOOLS = ["Excel", "Otro sistema", "Papel", "Nada todavía"];
 const SERVER = ["Sí", "No", "No sé"];
 
 const inputCls =
-  "h-11 w-full border border-line bg-card px-3 text-[15px] text-fg placeholder:text-fg-muted transition-colors hover:border-fg-light focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
+  "h-11 w-full border border-line-strong bg-card px-3 text-[15px] text-fg placeholder:text-fg-muted transition-colors hover:border-fg-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
 const labelCls = "mb-1.5 block text-[13px] font-medium text-fg-slate";
 
 export default function LeadForm() {
@@ -100,7 +100,7 @@ export default function LeadForm() {
                     key={o}
                     className={cn(
                       "cursor-pointer border px-4 py-2 text-sm transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-light",
-                      server === o ? "border-primary bg-primary text-white" : "border-line text-fg-slate hover:border-primary",
+                      server === o ? "border-primary bg-primary text-white" : "border-line-strong text-fg-slate hover:border-primary",
                     )}
                   >
                     <input type="radio" name="server" className="sr-only" checked={server === o} onChange={() => setServer(o)} />
@@ -118,7 +118,7 @@ export default function LeadForm() {
                     key={o}
                     className={cn(
                       "cursor-pointer border px-4 py-2 text-sm transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-light",
-                      tool === o ? "border-primary bg-primary text-white" : "border-line text-fg-slate hover:border-primary",
+                      tool === o ? "border-primary bg-primary text-white" : "border-line-strong text-fg-slate hover:border-primary",
                     )}
                   >
                     <input type="radio" name="tool" className="sr-only" checked={tool === o} onChange={() => setTool(o)} />
@@ -136,7 +136,7 @@ export default function LeadForm() {
                     key={c.number}
                     className={cn(
                       "num cursor-pointer border px-4 py-2 text-sm transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-light",
-                      line === c.number ? "border-primary bg-tint-50 text-primary" : "border-line text-fg-slate hover:border-primary",
+                      line === c.number ? "border-primary bg-tint-50 text-primary" : "border-line-strong text-fg-slate hover:border-primary",
                     )}
                   >
                     <input type="radio" name="line" className="sr-only" checked={line === c.number} onChange={() => setLine(c.number)} />

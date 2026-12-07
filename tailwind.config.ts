@@ -38,7 +38,9 @@ const config: Config = {
         tint: { 50: "#EFF6FF", 100: "#DBE7F7", 200: "#B7CDEE", 300: "#8FB0E2" },
         page: "#F8FAFC",
         card: "#FFFFFF",
-        line: "#CBD5E1",
+        // `strong`: borde de campos y opciones de formulario. 3.26:1 sobre blanco y 3.11:1 sobre `page`
+        // (WCAG 1.4.11 pide 3:1 en el borde que identifica un control). `line` queda para separadores.
+        line: { DEFAULT: "#CBD5E1", strong: "#8090A5" },
         field: "#F1F5F9",
         thead: "#E2E8F0",
         rowhover: "#EFF6FF",

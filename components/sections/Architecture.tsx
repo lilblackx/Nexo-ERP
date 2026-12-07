@@ -176,12 +176,13 @@ export default function Architecture() {
 
         <div className="mt-16 border-t border-white/25 pt-10">
           <h3 className="text-h3 !text-white">La licencia, tal como se ve en la app</h3>
-          <div role="tablist" aria-label="Estado de la licencia" className="mb-4 mt-6 flex flex-wrap gap-2">
+          {/* Botones de alternar (aria-pressed), no pestañas: no hay panel por botón y cada uno se alcanza con Tab. */}
+          <div role="group" aria-label="Estado de la licencia" className="mb-4 mt-6 flex flex-wrap gap-2">
             {STATES.map((s) => (
               <button
                 key={s.id}
-                role="tab"
-                aria-selected={state === s.id}
+                type="button"
+                aria-pressed={state === s.id}
                 onClick={() => setState(s.id)}
                 className={cn(
                   "rounded border px-3.5 py-2 text-sm font-semibold transition-colors duration-200 ease-nexo",
