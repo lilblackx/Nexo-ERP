@@ -12,7 +12,9 @@ import { RATES_LABEL, demo, num, pct } from "@/lib/demo";
 export default function Header() {
   const r = demo.rates;
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-page">
+    <header className="site-header sticky top-0 z-50 border-b border-line bg-page">
+      {/* Progreso de lectura (globals.css): solo con scroll-driven animations y sin movimiento reducido. */}
+      <div aria-hidden className="read-progress absolute inset-x-0 -bottom-px h-0.5 bg-primary" />
       <div className="on-blue bg-primary-deep text-white">
         <div className="container flex h-7 items-center gap-4 whitespace-nowrap font-mono text-[11px] tabular-nums">
           <span className="text-tint-200">
@@ -41,7 +43,8 @@ export default function Header() {
         <NavLinks />
 
         <div className="flex items-center gap-2">
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+          {/* h-11: 44 px de área táctil también en tabletas (R-03). */}
+          <Button asChild size="sm" className="hidden h-11 sm:inline-flex">
             <a href={WA_DEMO} target="_blank" rel="noopener noreferrer">
               Escríbenos por WhatsApp
             </a>

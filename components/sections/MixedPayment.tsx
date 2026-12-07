@@ -265,11 +265,16 @@ export default function MixedPayment() {
                   <span className="num">
                     Total factura: {usd(total)} · Pagado: {usd(calc.paid)}
                   </span>{" "}
-                  · {calc.missing > 0 ? <b>Falta: {usd(calc.missing)}</b> : <b>Cubierto</b>}
+                  ·{" "}
+                  {/* La key cambia con el estado: el asentamiento se repite solo al pasar de Falta a Cubierto o al revés. */}
+                  <b key={calc.missing > 0 ? "falta" : "cubierto"} className="inline-block animate-settle">
+                    {calc.missing > 0 ? `Falta: ${usd(calc.missing)}` : "Cubierto"}
+                  </b>
                 </div>
 
                 {calc.change > 0 && (
-                  <div>
+                  // Aparece cuando lo pagado supera el total: sube para llevar la vista al vuelto.
+                  <div className="animate-rise">
                     <div className="af-change-title">Vuelto a entregar: {usd(calc.change)}</div>
                     {features.vueltoPagoMovil ? (
                       <div style={{ maxWidth: 360 }}>

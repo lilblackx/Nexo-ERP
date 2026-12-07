@@ -202,6 +202,11 @@ export interface AppFrameProps extends FrameSpec {
    * HTML y DOM iniciales más livianos, y el hueco queda reservado por CSS.
    */
   eager?: boolean;
+  /**
+   * La ventana entra deslizándose desde la derecha cuando ya tiene escala. Solo para el hero: es el producto
+   * y llega desde el borde contra el que sangra, después del texto.
+   */
+  slideIn?: boolean;
   className?: string;
   frameClassName?: string;
   captionClassName?: string;
@@ -219,6 +224,7 @@ export default function AppFrame({
   mobileFocus,
   hideCaption,
   eager,
+  slideIn,
   className,
   frameClassName,
   captionClassName,
@@ -275,6 +281,14 @@ export default function AppFrame({
             transformOrigin: "0 0",
             transform: scale ? `translate(${-crop.x * scale}px, ${-crop.y * scale}px) scale(${scale})` : undefined,
             visibility: scale ? "visible" : "hidden",
+            // `translate` va aparte de `transform` (la escala), así la entrada no pisa el recorte.
+            ...(slideIn
+              ? {
+                  opacity: scale ? 1 : 0,
+                  translate: scale ? "0" : "48px 0",
+                  transition: "opacity 700ms ease-out 250ms, translate 900ms cubic-bezier(0.22, 0.8, 0.24, 1) 250ms",
+                }
+              : null),
           }}
         >
           {mounted && <FrameWindow spec={spec} />}

@@ -27,7 +27,7 @@ export default function MobileMenu() {
       <button
         ref={toggle}
         type="button"
-        className="grid h-10 w-10 place-items-center rounded text-fg-slate hover:bg-field"
+        className="grid h-11 w-11 place-items-center rounded text-fg-slate hover:bg-field"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
         aria-expanded={open}
         aria-controls="menu-movil"

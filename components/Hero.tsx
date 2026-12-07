@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowDown } from "lucide-react";
 import AppFrame from "@/components/appframe/AppFrame";
 import { Button } from "@/components/ui/button";
@@ -20,15 +21,15 @@ export default function Hero() {
       <div className="container">
         <div className="grid grid-cols-12 gap-x-2 md:gap-x-6 gap-y-8">
           <div className="col-span-12 lg:col-span-8">
-            <h1 className="text-display max-w-[16ch] sm:max-w-[18ch]">
+            <h1 className="hero-in text-display max-w-[16ch] sm:max-w-[18ch]">
               Cobra en dólares y bolívares en una sola factura.
             </h1>
-            <p className="mt-6 max-w-[58ch] text-lead text-fg-medium">
+            <p className="hero-in mt-6 max-w-[58ch] text-lead text-fg-medium" style={{ "--i": 1 } as CSSProperties}>
               Nexo ERP es el sistema de gestión de escritorio para distribuidoras y mayoristas. Cobras en dólares,
               bolívares, pesos y USDT con la tasa del día, entregas el vuelto y llevas la caja, el inventario y las
               cuentas por cobrar en tu red local.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <div className="hero-in mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" style={{ "--i": 2 } as CSSProperties}>
               <Button asChild size="lg">
                 <a href={WA_DEMO} target="_blank" rel="noopener noreferrer">
                   Escríbenos por WhatsApp
@@ -45,7 +46,9 @@ export default function Hero() {
           </div>
 
           {/* Pie de factura: solo hechos verificados */}
-          <dl className="col-span-12 grid grid-cols-[auto_1fr] content-end gap-x-5 gap-y-1.5 self-end border-t border-line pt-4 text-sm lg:col-span-4 lg:col-start-9">
+          <dl
+            style={{ "--i": 3 } as CSSProperties}
+            className="hero-in col-span-12 grid grid-cols-[auto_1fr] content-end gap-x-5 gap-y-1.5 self-end border-t border-line pt-4 text-sm lg:col-span-4 lg:col-start-9">
             <dt className="folio">Sistema</dt>
             <dd>De escritorio, para Windows</dd>
             <dt className="folio">Datos</dt>
@@ -68,6 +71,7 @@ export default function Hero() {
           tab="pagos"
           draft="hero"
           eager
+          slideIn
           mobileFocus={{ x: 250, y: 200, w: 500, h: 490 }}
           frameClassName="rounded-l border border-r-0 border-line"
           caption={`Factura ${demo.invoiceDraft.number} en “Formas de Pago”: Zelle en dólares y transferencia en bolívares, cubierta, con ${usd(demo.invoiceDraft.change.usd)} de vuelto.`}

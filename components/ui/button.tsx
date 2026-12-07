@@ -4,7 +4,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded font-sans font-semibold transition-colors duration-200 ease-nexo disabled:pointer-events-none disabled:opacity-50",
+  // active:scale: el botón cede al pulsarlo, confirma el toque antes de que se abra WhatsApp.
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded font-sans font-semibold transition-[color,background-color,border-color,transform] duration-200 ease-nexo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
