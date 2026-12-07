@@ -66,23 +66,6 @@
   }
 
   /* Línea de dibujo técnico: se traza una sola vez al entrar en viewport. */
-  .draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 0.8, 0.24, 1);
-    transition-delay: var(--d, 0ms);
-  }
-  .is-drawn .draw {
-    stroke-dashoffset: 0;
-  }
-  .draw-fade {
-    opacity: 0;
-    transition: opacity 600ms cubic-bezier(0.22, 0.8, 0.24, 1);
-    transition-delay: var(--d, 0ms);
-  }
-  .is-drawn .draw-fade {
-    opacity: 1;
-  }
 
   /* Entrada sutil (máx. 24 px), una sola vez y solo donde explica algo. */
   .reveal {
@@ -102,6 +85,47 @@
   }
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Estados ocultos de las animaciones de entrada: solo con `.js`, que pone un script en <head> (layout.tsx).
+   Sin JS, o si falla, el contenido se ve completo: el plano ya dibujado y los bloques en su sitio.
+   Fuera de @layer para que Tailwind no los descarte. */
+.js .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .is-drawn .draw {
+  stroke-dashoffset: 0;
+}
+.js .draw-fade {
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .is-drawn .draw-fade {
+  opacity: 1;
+}
+/* InView.tsx */
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 0px));
+  filter: blur(var(--reveal-blur, 0px));
+}
+
+/* AppFrame: el alto lo fija CSS, no JS. La figura es el contenedor; bajo 560 px de ancho usa la
+   proporción del recorte móvil (`mobileFocus`). Debe coincidir con SMALL_VIEWPORT en AppFrame.tsx. */
+.appframe-figure {
+  container-type: inline-size;
+}
+.appframe-box {
+  aspect-ratio: var(--af-ratio);
+}
+@container (width < 560px) {
+  .appframe-box {
+    aspect-ratio: var(--af-ratio-narrow);
   }
 }
 
@@ -141,10 +165,10 @@ main > section#red {
     opacity: 1;
     transform: none;
   }
-  .draw {
+  .js .draw {
     stroke-dashoffset: 0;
   }
-  .draw-fade {
+  .js .draw-fade {
     opacity: 1;
   }
 }

@@ -67,6 +67,7 @@ export default function Hero() {
           dialog="nueva-factura"
           tab="pagos"
           draft="hero"
+          eager
           mobileFocus={{ x: 250, y: 200, w: 500, h: 490 }}
           frameClassName="rounded-l border border-r-0 border-line"
           caption={`Factura ${demo.invoiceDraft.number} en “Formas de Pago”: Zelle en dólares y transferencia en bolívares, cubierta, con ${usd(demo.invoiceDraft.change.usd)} de vuelto.`}

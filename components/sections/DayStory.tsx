@@ -435,7 +435,9 @@ export default function DayStory() {
                   ))}
                 </span>
               </div>
-              <div className="relative">
+              {/* LazyMount: sin ventana en el HTML inicial, y nunca en móvil (el escenario va con display:none).
+                  Dentro, cada capa va `eager` para que el cambio de capítulo no deje un cuadro en blanco. */}
+              <LazyMount className="relative" minHeight={560}>
                 {/* Capítulo anterior: se desvanece con blur por debajo mientras entra el nuevo. Cada capa
                     conserva su key, así la que sale es el mismo nodo que estaba a la vista. */}
                 {(prev === null ? [active] : [prev, active]).map((i) => (
@@ -449,12 +451,13 @@ export default function DayStory() {
                     <AppFrame
                       {...BEATS[i].spec}
                       focus={BEATS[i].focus}
+                      eager
                       frameClassName="rounded border border-line"
                       caption={BEATS[i].caption}
                     />
                   </div>
                 ))}
-              </div>
+              </LazyMount>
             </div>
           </div>
         </div>

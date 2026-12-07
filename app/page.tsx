@@ -7,7 +7,8 @@ import RealScreens from "@/components/sections/RealScreens";
 import Starting from "@/components/sections/Starting";
 import Faq from "@/components/sections/Faq";
 
-// Secciones pesadas o interactivas: se cargan aparte para mantener liviano el JS inicial.
+// Secciones pesadas o interactivas, en chunks aparte. Ojo: como se renderizan en el servidor, sus chunks se
+// descargan igual al cargar la página para hidratar; dynamic() las separa, pero no retrasa su carga.
 const CutInternet = dynamic(() => import("@/components/sections/CutInternet"));
 const DayStory = dynamic(() => import("@/components/sections/DayStory"));
 const MixedPayment = dynamic(() => import("@/components/sections/MixedPayment"));

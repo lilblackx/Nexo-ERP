@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { DEMO_LABEL } from "@/lib/demo";
+import { useInView } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import Window from "./Window";
 import {
@@ -195,6 +196,12 @@ export interface AppFrameProps extends FrameSpec {
   mobileFocus?: Crop;
   /** Oculta el pie con la leyenda (cuando el contenedor ya la lleva). */
   hideCaption?: boolean;
+  /**
+   * Monta la ventana desde el primer render (HTML del servidor). Solo para la que se ve al cargar (hero) o
+   * la que cambia de pantalla en sitio (escenario sticky). Las demás se montan al acercarse al viewport:
+   * HTML y DOM iniciales más livianos, y el hueco queda reservado por CSS.
+   */
+  eager?: boolean;
   className?: string;
   frameClassName?: string;
   captionClassName?: string;
@@ -211,43 +218,52 @@ export default function AppFrame({
   focus,
   mobileFocus,
   hideCaption,
+  eager,
   className,
   frameClassName,
   captionClassName,
   ...spec
 }: AppFrameProps) {
-  const outer = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const { ref: outer, inView } = useInView<HTMLDivElement>({ rootMargin: "600px 0px" });
+  // content: ancho interior, para la escala. box: ancho del borde exterior, el mismo que mide el container query.
+  const [size, setSize] = useState({ content: 0, box: 0 });
 
   useEffect(() => {
     const el = outer.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    const measure = () => setSize({ content: el.clientWidth, box: el.offsetWidth });
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    setWidth(el.getBoundingClientRect().width);
+    measure();
     return () => ro.disconnect();
-  }, []);
+  }, [outer]);
 
-  const crop = width && width < SMALL_VIEWPORT && mobileFocus ? mobileFocus : (focus ?? FULL);
-  const scale = width ? width / crop.w : 0;
+  const wide = focus ?? FULL;
+  const narrow = mobileFocus ?? wide;
+  const crop = size.box && size.box < SMALL_VIEWPORT ? narrow : wide;
+  const scale = size.content ? size.content / crop.w : 0;
   // Si el recorte deja fuera el lado derecho de la ventana, se desvanece el borde: se nota que continúa.
   const cutRight = crop.x + crop.w < 1270;
+  const mounted = eager || inView;
 
   return (
-    <figure className={cn("m-0", className)}>
+    // El alto sale de CSS (aspect-ratio + container query, en appframe.css): el HTML del servidor ya
+    // reserva el recorte correcto para cada ancho y no hay salto al hidratar.
+    <figure className={cn("appframe-figure m-0", className)}>
       <div
         ref={outer}
         aria-hidden
         inert
-        className={cn("relative overflow-hidden", frameClassName)}
-        style={{
-          ...(scale
-            ? { height: crop.h * scale }
-            : { aspectRatio: `${(focus ?? FULL).w} / ${(focus ?? FULL).h}` }),
-          ...(cutRight && crop === mobileFocus
-            ? { maskImage: "linear-gradient(to right, #000 calc(100% - 28px), transparent)" }
-            : null),
-        }}
+        className={cn("appframe-box relative overflow-hidden", frameClassName)}
+        style={
+          {
+            "--af-ratio": `${wide.w} / ${wide.h}`,
+            "--af-ratio-narrow": `${narrow.w} / ${narrow.h}`,
+            ...(cutRight && crop === mobileFocus
+              ? { maskImage: "linear-gradient(to right, #000 calc(100% - 28px), transparent)" }
+              : null),
+          } as CSSProperties
+        }
       >
         <div
           style={{
@@ -261,7 +277,7 @@ export default function AppFrame({
             visibility: scale ? "visible" : "hidden",
           }}
         >
-          <FrameWindow spec={spec} />
+          {mounted && <FrameWindow spec={spec} />}
         </div>
       </div>
       {!hideCaption && (

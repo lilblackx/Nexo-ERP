@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /*
@@ -53,17 +53,22 @@ export default function InView({
     return () => io.disconnect();
   }, [margin]);
 
+  // El estado oculto vive en globals.css bajo `.js` (lo pone un script en <head>): sin JS, o mientras el JS
+  // carga, el contenido no queda en blanco. Solo se oculta lo que el script ya puede revelar.
   return (
     <Tag
       ref={ref as never}
+      data-reveal=""
+      data-shown={shown ? "" : undefined}
       className={cn("transition-[opacity,transform,filter] ease-in-out", className)}
-      style={{
-        transitionDuration: `${durationMs}ms`,
-        transitionDelay: `${delayMs}ms`,
-        opacity: shown ? 1 : 0,
-        transform: shown ? "none" : `translateY(${y}px)`,
-        filter: shown ? "blur(0px)" : `blur(${blur}px)`,
-      }}
+      style={
+        {
+          transitionDuration: `${durationMs}ms`,
+          transitionDelay: `${delayMs}ms`,
+          "--reveal-y": `${y}px`,
+          "--reveal-blur": `${blur}px`,
+        } as CSSProperties
+      }
     >
       {children}
     </Tag>
