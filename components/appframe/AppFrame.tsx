@@ -237,10 +237,14 @@ export default function AppFrame({
   useEffect(() => {
     const el = outer.current;
     if (!el) return;
-    const measure = () => setSize({ content: el.clientWidth, box: el.offsetWidth });
-    const ro = new ResizeObserver(measure);
+    // Solo lee las medidas que entrega el ResizeObserver (también avisa al empezar a observar): leer
+    // clientWidth/offsetWidth aquí forzaba un layout síncrono al hidratar ("Forced reflow" en Lighthouse).
+    const ro = new ResizeObserver(([entry]) => {
+      const content = entry.contentBoxSize?.[0]?.inlineSize ?? entry.contentRect.width;
+      const box = entry.borderBoxSize?.[0]?.inlineSize ?? content;
+      setSize({ content, box });
+    });
     ro.observe(el);
-    measure();
     return () => ro.disconnect();
   }, [outer]);
 

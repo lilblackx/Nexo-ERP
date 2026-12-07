@@ -264,8 +264,15 @@ function Detail({ m }: { m: Mod }) {
 export default function Modules() {
   const list = MODULES.filter((m) => m.show !== false);
   // `prev` cambia junto con `sel`: la capa saliente conserva su key y no parpadea (igual que en DayStory).
-  const [{ sel, prev }, setStage] = useState<{ sel: number; prev: number | null }>({ sel: 0, prev: null });
-  const setSel = (next: number) => setStage((s) => (s.sel === next ? s : { sel: next, prev: s.sel }));
+  // `moved`: el panel solo anima después del primer cambio de módulo. Al cargar no hay nada que animar, y la
+  // entrada con blur al hidratar era una animación no compuesta que sumaba al TBT.
+  const [{ sel, prev, moved }, setStage] = useState<{ sel: number; prev: number | null; moved: boolean }>({
+    sel: 0,
+    prev: null,
+    moved: false,
+  });
+  const setSel = (next: number) =>
+    setStage((s) => (s.sel === next ? s : { sel: next, prev: s.sel, moved: true }));
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const m = list[sel];
 
@@ -341,7 +348,7 @@ export default function Modules() {
                 <div
                   key={list[i].id}
                   className={
-                    i === sel ? "animate-swap-in" : "pointer-events-none absolute inset-0 overflow-hidden animate-swap-out"
+                    i === sel ? (moved ? "animate-swap-in" : undefined) : "pointer-events-none absolute inset-0 overflow-hidden animate-swap-out"
                   }
                   aria-hidden={i === sel ? undefined : true}
                 >
